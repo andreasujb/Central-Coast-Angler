@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoastAngler | Central Coast NSW</title>
+    <style>
+        :root {
+            --bg-blue: #0a192f;
+            --card-blue: #112240;
+            --accent-yellow: #ffcc00;
+            --danger-red: #ff4d4d;
+            --safe-green: #00ff88;
+            --text-white: #ffffff;
+        }
+        body { background-color: var(--bg-blue); color: var(--text-white); font-family: 'Segoe UI', sans-serif; margin: 0; padding-bottom: 80px; }
+        .container { padding: 20px; }
+        .page { display: none; }
+        .active-page { display: block; }
+        .card { background: var(--card-blue); border-radius: 12px; padding: 15px; margin-bottom: 15px; border-left: 4px solid var(--accent-yellow); }
+        .fish-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .limit-circle { background: var(--accent-yellow); color: black; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-left: auto; }
+        .btn { width: 100%; padding: 15px; border-radius: 10px; border: none; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        .btn-yellow { background: var(--accent-yellow); color: black; }
+        .btn-danger { background: var(--danger-red); color: white; }
+        .navbar { position: fixed; bottom: 0; width: 100%; background: var(--card-blue); display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 100; }
+        img { border-radius: 8px; margin-right: 15px; background: #233554; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="page active-page container">
+        <h2 style="text-align:center">CoastAngler 🎣</h2>
+        <div class="card">
+            <p id="prawn-status">Checking moon phase...</p>
+        </div>
+        <div class="card" style="border-left-color: var(--safe-green)">
+            <h3>Live Tides: The Entrance</h3>
+            <p>Rising Tide • High @ 4:12 PM</p>
+        </div>
+        <button class="btn btn-yellow" onclick="showPage('limits')">Size & Bag Limits 📐</button>
+        <button class="btn btn-yellow" onclick="showPage('bait')">Bait Guide by Spot 📍</button>
+        <button class="btn btn-danger" onclick="showPage('safety')">Rock Safety Timer ⚠️</button>
+    </div>
+
+    <div id="limits" class="page container">
+        <h3>NSW Size Limits</h3>
+        <div class="fish-item">
+            <img src="https://via.placeholder.com/50/ffcc00/000?text=Flat" width="50">
+            <div><strong>Dusky Flathead</strong><br><small>Bag: 5</small></div>
+            <div class="limit-circle">36</div>
+        </div>
+        <div class="fish-item">
+            <img src="https://via.placeholder.com/50/ffcc00/000?text=Bream" width="50">
+            <div><strong>Yellowfin Bream</strong><br><small>Bag: 10</small></div>
+            <div class="limit-circle">25</div>
+        </div>
+        <button class="btn btn-yellow" onclick="showPage('home')">Back</button>
+    </div>
+
+    <div id="bait" class="page container">
+        <h3>Bait Recommendations</h3>
+        <div class="card">
+            <h4 style="color:var(--safe-green)">Estuaries</h4>
+            <p>Pink Nippers (Pumped at Woy Woy) are unbeatable for Whiting.</p>
+        </div>
+        <div class="card" style="border-left-color: var(--danger-red)">
+            <h4 style="color:var(--danger-red)">Rocks</h4>
+            <p>Cunjevoi or Fresh Squid for Drummer and Snapper.</p>
+        </div>
+        <button class="btn btn-yellow" onclick="showPage('home')">Back</button>
+    </div>
+
+    <div id="safety" class="page container">
+        <h2 style="color:var(--danger-red)">Safety Timer</h2>
+        <p>Set this before fishing the rocks at Avoca or Terrigal.</p>
+        <h1 id="timer" style="text-align:center; font-size: 3rem;">02:00:00</h1>
+        <button class="btn btn-danger">START EMERGENCY TIMER</button>
+        <button class="btn btn-yellow" onclick="showPage('home')">Back</button>
+    </div>
+
+    <nav class="navbar">
+        <div onclick="showPage('home')">🏠<br>Home</div>
+        <div onclick="showPage('limits')">📐<br>Limits</div>
+        <div onclick="showPage('bait')">🪱<br>Bait</div>
+        <div onclick="showPage('safety')">⚠️<br>Safety</div>
+    </nav>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            window.scrollTo(0,0);
+        }
+
+        // Prawn Logic
+        const moonDate = 19; // New Moon Jan 19, 2026
+        const today = new Date().getDate();
+        const prawnMsg = Math.abs(today - moonDate) <= 3 
+            ? "🦐 PRAWN RUN ACTIVE: Dark moon at Tuggerah Lakes!" 
+            : "🎣 Prawns quiet. Focus on Bream/Flathead.";
+        document.getElementById('prawn-status').innerText = prawnMsg;
+    </script>
+</body>
+</html>
